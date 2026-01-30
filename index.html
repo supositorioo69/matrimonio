@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>terminal.exe</title>
+
+<style>
+body {
+    background: #000;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    margin: 0;
+    padding: 20px;
+}
+
+#terminal {
+    white-space: pre-wrap;
+}
+
+input {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+}
+
+.heart {
+    color: red;
+    font-size: 22px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div id="terminal"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+const lines = [
+"> booting loveOS v1.0 ...",
+"> checking memories...",
+"> loading shared moments...",
+"> compiling feelings...",
+"> no errors found ❤️",
+"> user detected: MI NIÑO HERMOSO",
+"> running command: sudo propose --forever",
+"",
+"> ¿Quieres casarte conmigo? (yes/no)"
+];
+
+let i = 0;
+
+function typeLine(text, callback) {
+    let j = 0;
+    const interval = setInterval(() => {
+        terminal.textContent += text[j];
+        j++;
+        if (j >= text.length) {
+            clearInterval(interval);
+            terminal.textContent += "\n";
+            if (callback) callback();
+        }
+    }, 25);
+}
+
+function nextLine() {
+    if (i < lines.length) {
+        typeLine(lines[i], () => {
+            i++;
+            nextLine();
+        });
+    } else {
+        createInput();
+    }
+}
+
+function createInput() {
+    const input = document.createElement("input");
+    terminal.appendChild(input);
+    input.focus();
+
+    input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            const value = input.value.toLowerCase();
+            terminal.textContent += value + "\n";
+            input.remove();
+
+            if (value === "yes" || value === "si" || value === "sí" || value === "y") {
+                success();
+            } else {
+                fail();
+            }
+        }
+    });
+}
+
+function success() {
+    const msg = `
+Access granted 💍
+Deploying marriage.exe...
+Installation complete.
+
+❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+¡NOS CASAMOS!
+❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+`;
+    typeLine(msg);
+}
+
+function fail() {
+    const msg = `
+Error 404: respuesta incorrecta 😜
+Reintenta... porque te voy a pedir matrimonio igual.
+`;
+    typeLine(msg, createInput);
+}
+
+nextLine();
+</script>
+</body>
+</html>
